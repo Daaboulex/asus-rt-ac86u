@@ -53,3 +53,4 @@ __pycache__/
 node_modules/
 .venv/
 venv/
+CLAUDE.local.md
