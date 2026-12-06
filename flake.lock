@@ -21,11 +21,11 @@
         "nixpkgs-lib": "nixpkgs-lib"
       },
       "locked": {
-        "lastModified": 1793576659,
-        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
         "type": "github"
       },
       "original": {
@@ -75,11 +75,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795761588,
-        "narHash": "sha256-lyvlcjA/bJySrgwKiEoIYFNkDJM6aOck6/9gGRm9He4=",
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "github"
       },
       "original": {
@@ -91,11 +91,11 @@
     },
     "nixpkgs-lib": {
       "locked": {
-        "lastModified": 1793504054,
-        "narHash": "sha256-ThkfL3D/FhCiZFc9+3BtxwuMmpuK+/bGtXCSo1+yVew=",
+        "lastModified": 1795928076,
+        "narHash": "sha256-2/n+aJ69nHqhMh3//zNOzohEu5bI29vtIhtXQ6Cns3M=",
         "owner": "nix-community",
         "repo": "nixpkgs.lib",
-        "rev": "7851ba61fd862b277cb6a9cef37394bc18bb94e4",
+        "rev": "052e13f3a0d2defdd6ac5024c21fc127d1da09ee",
         "type": "github"
       },
       "original": {
@@ -122,11 +122,11 @@
     "openwrt": {
       "flake": false,
       "locked": {
-        "lastModified": 1795948520,
-        "narHash": "sha256-+SNlXqvZgIPZ3LS87g0Q10L5CLGX+ZgLwOSKvQBp0IU=",
+        "lastModified": 1796557948,
+        "narHash": "sha256-ZeYca2yeg/nGasrnBYi21bvP1gUN0753AYRSbpnqrkw=",
         "owner": "openwrt",
         "repo": "openwrt",
-        "rev": "7e7770d865450d7d4124e4599eefae9231ca62e1",
+        "rev": "9a7dadf52f6f056e2b44f8eec4d930204bcfb424",
         "type": "github"
       },
       "original": {
@@ -138,11 +138,11 @@
     "openwrt-luci": {
       "flake": false,
       "locked": {
-        "lastModified": 1795941217,
-        "narHash": "sha256-aRyvnpR9rFUPdVoMlOrM1zCLSSryLjRYuFZEpl40BGA=",
+        "lastModified": 1796554459,
+        "narHash": "sha256-6Tdr8ZTCDsNYCCLmIdDFX4hctIXE5e/snmZZ3391PX4=",
         "owner": "openwrt",
         "repo": "luci",
-        "rev": "4bba07fc648d4f5f115473231b284b5c4b745194",
+        "rev": "59a64516b2d899e4c199c7fb915f1d9f9f1983db",
         "type": "github"
       },
       "original": {
@@ -154,11 +154,11 @@
     "openwrt-packages": {
       "flake": false,
       "locked": {
-        "lastModified": 1795950051,
-        "narHash": "sha256-0qMRKYJ8UCDtg0HxjMxobls+N5SMJkdm3Afq3nSOKjg=",
+        "lastModified": 1796545101,
+        "narHash": "sha256-lEaM6rPDhxGgYSPDd93nVmg06JlgGVmhPLgmxIZDQwc=",
         "owner": "openwrt",
         "repo": "packages",
-        "rev": "d8a1dd76bd40dc24ae129558546ed51892c25a97",
+        "rev": "8d23603203515ed3d1dd118ce4c2fa30eaa3da6a",
         "type": "github"
       },
       "original": {
