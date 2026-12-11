@@ -284,10 +284,10 @@ through the issue its report job opens.
   devices banIP detects as WAN, which is the VPN tunnel when the default
   route runs through one, and banIP filters nothing the router sends
   itself, so the router's own encrypted DNS keeps working. Measured
-  2026-12-11 with banIP 1.9.2-r6 from the feed on a running unit whose
-  clients leave through a WireGuard tunnel: from a LAN client, DoH
-  queries straight to 1.1.1.1 and 8.8.8.8 answered before and failed
-  after, and the same 77 of 82 common sites connected over HTTPS.
+  2026-12-11 with banIP 1.9.2-r6 from the feed on a running unit: from a
+  LAN client, DoH queries straight to 1.1.1.1 and 8.8.8.8 answered
+  before and failed after, and the same 77 of 82 common sites connected
+  over HTTPS.
 - The image also carries UPnP (`miniupnpd-nftables`) for game consoles,
   `qosify` for traffic priority, LuCI's dashboard and its Material theme
   (2026-11-13). `qosify` needs `kmod-sched-bpf` and `kmod-sched-flower`,
