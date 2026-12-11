@@ -200,8 +200,8 @@ Three switches open the tests that need more than a look:
   carries WireGuard, the cake shaper, `qosify` traffic priority, UPnP and
   three USB-serial drivers, switched off until configured.
 - A firmware update keeps settings but drops packages added with `apk`. The
-  image therefore carries encrypted DNS (`https-dns-proxy`) and ad blocking
-  (`adblock`), switched off until configured.
+  image therefore carries encrypted DNS (`https-dns-proxy`), ad blocking
+  (`adblock`) and IP blocking (`banip`), switched off until configured.
 
 The detail and the evidence for each are in
 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).

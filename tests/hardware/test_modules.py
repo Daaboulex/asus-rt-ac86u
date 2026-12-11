@@ -32,6 +32,10 @@ def test_dns_services_ship_switched_off(router):
         assert f"https-dns-proxy.config.{option}='0'" in shipped, shipped
 
 
+def test_banip_ships_switched_off(router):
+    assert router.run("uci -c /rom/etc/config get banip.global.ban_enabled").strip() == "0"
+
+
 def test_qosify_ships_shaping_nothing(router):
     shipped = router.run("uci -c /rom/etc/config show qosify")
     sections = [
