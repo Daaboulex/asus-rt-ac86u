@@ -14,10 +14,11 @@ config_get IDLE_WINDOW main idle_window 120
 config_get SETTLE main settle 300
 config_get CHECKS main checks /etc/port-update/checks
 config_get CHECK_TIMEOUT main check_timeout 60
+config_get STAMP main stamp /etc/port_release
 
 STATE=/etc/port-update
 WORK=/tmp/port-update
-RUNNING=$(cat /etc/port_release 2>/dev/null)
+RUNNING=$(cat "$STAMP" 2>/dev/null)
 BOARD=$(tr ',' '_' </tmp/sysinfo/board_name)
 
 log() {
@@ -49,6 +50,9 @@ uptime_seconds() {
 }
 
 running_tag() {
+  case "$RUNNING" in
+  "" | *-dirty) return 1 ;;
+  esac
   echo "build-$(echo "$RUNNING" | cut -c1-12)"
 }
 
@@ -97,8 +101,9 @@ pick_release() {
   REASON="no release newer than the running one is $MIN_AGE days old"
   waiting=
   waiting_due=
+  running=$(running_tag) || running=
   while read -r published page i tag; do
-    if [ -n "$RUNNING" ] && [ "$tag" = "$(running_tag)" ]; then
+    if [ -n "$running" ] && [ "$tag" = "$running" ]; then
       REASON="this router runs the newest release that is old enough"
       break
     fi
@@ -158,11 +163,14 @@ download() {
 
 keep_running() {
   [ -f "$STATE/previous.bin" ] && return 0
-  tag=$(running_tag)
-  if [ -z "$RUNNING" ] || ! fetch_tag "$WORK/running" "$tag"; then
+  tag=$(running_tag) || {
+    log "the running image, ${RUNNING:-an unknown build}, has no published release, so an update would have no way back"
+    return 1
+  }
+  fetch_tag "$WORK/running" "$tag" || {
     log "no published release $tag matches the running image, so an update would have no way back"
     return 1
-  fi
+  }
   download "$WORK/running" || return 1
   cp "$WORK/running/$IMAGE" "$STATE/previous.bin"
   log "kept $tag, the running release, as the way back"
@@ -257,8 +265,10 @@ check() {
   echo "enabled: $ENABLED, release source: ${URL:-none}"
   if [ -f "$STATE/previous.bin" ]; then
     echo "way back: the previous image is kept"
+  elif tag=$(running_tag); then
+    echo "way back: the running release $tag is fetched before the first update"
   else
-    echo "way back: the running release $(running_tag) is fetched before the first update"
+    echo "way back: none, the running image has no published release"
   fi
   echo "watched: $(snapshot | tr '\n' ';')"
   echo "failing now: $(checks | sed -n 's/^failing //p' | tr '\n' ';')"

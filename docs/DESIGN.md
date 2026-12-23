@@ -90,7 +90,9 @@ in the package build; the tests in `tests/hardware` run against a router.
   `test_the_owners_checks_join_the_watch_and_report_what_fails` and
   `test_an_update_flashes_a_signed_release_and_goes_back_when_it_loses_a_check`.
   Each image names the commit it was built from in `/etc/port_release`:
-  `test_the_image_names_the_commit_it_was_built_from`.
+  `test_the_image_names_the_commit_it_was_built_from`. A build from
+  uncommitted changes is never taken for the published release of its commit:
+  `test_a_build_from_uncommitted_changes_is_not_the_release_of_its_commit`.
 
 ## Hardware facts (this unit, stock boot log and dumps, 2026-11-10)
 

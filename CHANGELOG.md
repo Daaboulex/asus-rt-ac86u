@@ -74,3 +74,8 @@ also sold as the RT-AC2900, and `asus-rescue`, the Linux tool that flashes it.
   passed its lengths to `calloc_a()` as `int`, which leaves stale upper bits
   there, so the allocation asked for about 508 GiB and the redirect ended
   with HTTP error 302.
+- A router built from uncommitted changes no longer takes itself for the
+  published release of the same commit. `port-update` read such a build as
+  that release, so it would have kept the published image as its way back,
+  an image the router never ran. Such a build now has no published release,
+  so it updates only once it holds an image of its own to go back to.

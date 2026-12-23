@@ -24,6 +24,9 @@ TEST_CHECK = f"{STATE}/checks/hardware-test"
 OLD = "2000-01-01T00:00:00Z"
 UPDATER = f"UCI_CONFIG_DIR={REMOTE}/config /usr/sbin/port-update"
 NEWEST = "next: none, this router runs the newest release that is old enough"
+COMMIT = "c0ffee" * 6 + "c0ff"
+RUNNING_TAG = f"build-{COMMIT[:12]}"
+STAMP = f"{REMOTE}/stamp"
 
 
 def signify(*args: str, cwd) -> None:
@@ -87,10 +90,6 @@ def serve(router, root: Path) -> None:
 
 def stop_serving(router) -> None:
     router.run(f"[ -f {SITE}.pid ] && kill $(cat {SITE}.pid); rm -rf {SITE} {SITE}.pid {SITE}.tar")
-
-
-def running_tag(router) -> str:
-    return f"build-{router.run('cat /etc/port_release').strip()[:12]}"
 
 
 @pytest.fixture
@@ -169,6 +168,10 @@ def test_the_router_downloads_and_verifies_the_newest_published_release(router, 
     )
 
 
+def stamp(router, release: str) -> None:
+    router.run(f"echo {release} > {STAMP}")
+
+
 def next_for(router, root: Path, releases: list[dict]) -> str:
     publish(root, releases)
     router.run(f"rm -rf {SITE}/pages && mkdir {SITE}/pages")
@@ -182,8 +185,9 @@ def next_for(router, root: Path, releases: list[dict]) -> str:
 def release_site(router, remote, tmp_path):
     configure(
         router,
-        {"url": RELEASES, "min_age_days": "3", "start": "0300", "end": "0500"},
+        {"url": RELEASES, "min_age_days": "3", "start": "0300", "end": "0500", "stamp": STAMP},
     )
+    stamp(router, COMMIT)
     root = tmp_path / "site"
     publish(root, [])
     serve(router, root)
@@ -198,7 +202,7 @@ def published(days_ago: int, at: str = "12:00:00") -> str:
 def test_the_router_picks_the_newest_release_old_enough_and_newer_than_its_own(
     router, release_site
 ):
-    running = release_json(running_tag(router), published=published(10))
+    running = release_json(RUNNING_TAG, published=published(10))
     young = release_json("build-test-young", published=published(0))
     newer = release_json("build-test-newer", published=published(5))
     older = release_json("build-test-older", published=published(20))
@@ -221,7 +225,7 @@ def test_the_router_picks_the_newest_release_old_enough_and_newer_than_its_own(
 
 
 def test_the_check_names_the_release_it_waits_for_and_when_it_is_due(router, release_site):
-    running = release_json(running_tag(router), published=published(10))
+    running = release_json(RUNNING_TAG, published=published(10))
     youngest = release_json("build-test-youngest", published=published(0))
     young = release_json("build-test-young", published=published(1))
     same_day = release_json("build-test-same-day", published=published(1, "06:00:00"))
@@ -237,8 +241,19 @@ def test_the_check_names_the_release_it_waits_for_and_when_it_is_due(router, rel
     assert current == NEWEST, f"the check names a release with none waiting: {current!r}"
 
 
+def test_a_build_from_uncommitted_changes_is_not_the_release_of_its_commit(router, release_site):
+    release = release_json(RUNNING_TAG, published=published(10))
+    clean = next_for(router, release_site, [release])
+    assert clean == NEWEST, f"a clean build does not count as the release of its commit: {clean!r}"
+    stamp(router, f"{COMMIT}-dirty")
+    dirty = next_for(router, release_site, [release])
+    assert dirty.startswith(f"next: {RUNNING_TAG}"), (
+        f"a build from uncommitted changes counts as the release of its commit: {dirty!r}"
+    )
+
+
 def test_the_router_reads_every_page_of_the_release_list(router, release_site):
-    running = release_json(running_tag(router), published=published(10))
+    running = release_json(RUNNING_TAG, published=published(10))
     older = [release_json(f"build-test-old-{n}", published=published(20)) for n in range(PER_PAGE)]
     newer = release_json("build-test-newer", published=published(5))
     picked = next_for(router, release_site, [running, *older, newer])
@@ -309,7 +324,10 @@ def test_an_update_flashes_a_signed_release_and_goes_back_when_it_loses_a_check(
         pytest.skip("set ROUTER_IMAGE to the image the router runs")
     if router.ssh(f"[ ! -e {STATE}/previous.bin ] && [ ! -e {STATE}/pending ]").returncode:
         pytest.skip("the router keeps updater state of its own, which this test would replace")
-    running = running_tag(router)
+    built_from = router.run("cat /etc/port_release").strip()
+    if built_from.endswith("-dirty"):
+        pytest.skip("the router runs a build with no published release to go back to")
+    running = f"build-{built_from[:12]}"
     signify("-G", "-n", "-p", "test.pub", "-s", "test.sec", cwd=tmp_path)
     root = tmp_path / "site"
     signed(root / "image", image.read_bytes(), tmp_path / "test.sec")
