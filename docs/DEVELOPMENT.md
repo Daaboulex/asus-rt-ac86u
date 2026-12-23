@@ -55,6 +55,10 @@ run that lacks the secret, or whose secret does not match the public half in
 the repository, fails there rather than publish a release no router would
 take.
 
+Started by hand on another branch, the workflow builds that branch and keeps
+its image as the artifact. Such a run publishes no release and neither opens
+nor closes an issue.
+
 No runner has a router, so a release is published without a hardware test.
 What guards a router is its own updater: it takes a release only once it is a
 few days old, notes what works before the update, and goes back when the
