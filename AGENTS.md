@@ -23,7 +23,9 @@ Instructions for AI assistants. CONTRIBUTING.md applies to you as well; read it 
 ## This project
 
 - A green `nix flake check` proves the series applies and the checks hold, not that the router
-  works. A change to the image is run on the unit with `nix run .#hardware-test` before it lands.
+  works. A change to the image is run on the unit before it lands, with the tests for what it
+  touches only: `ROUTER=<address> nix run .#hardware-test -- -k <part>`. Without `ROUTER` every
+  test skips and proves nothing.
 - Before a test that can cut access to the unit, know the way back: failsafe or rescue mode, as
   the README describes.
 - A rebuild of the image carries every fix found so far. While the unit is up, investigate every
@@ -36,13 +38,13 @@ Instructions for AI assistants. CONTRIBUTING.md applies to you as well; read it 
 - A setting changed on a running radio is an outage for everyone on it, the same as a reset: say
   when it starts and ends, and arm a timed revert on the unit before the change, so a lost
   connection undoes it.
-- Never unload `brcmfmac` on a running unit: its teardown can oops, on 10.28.2 and on newer radio
-  firmware alike. Reboot instead.
+- Never unload `brcmfmac` on a running unit: since patch 890 one unload on one unit did not oops,
+  but no test covers it and newer radio firmware is untried. Reboot instead.
 - Bring Wi-Fi back with `wifi down` then `wifi up`. A partial reload has reordered the access
   points' MAC addresses before.
 - Read the crash records in `/sys/fs/pstore` after a test and copy them off before deleting them:
   `misc3` holds only 16, and a full store drops the next panic.
 - Edit an inner patch by regenerating it from the file before and after it, never by adjusting
-  hunk counts by hand. A hunk that applies with an offset or fuzz has a stale header: fix it, the
-  series check accepts both.
+  hunk counts by hand. The series check refuses an offset or fuzz in an outer patch but never
+  applies the inner ones, so nothing catches a stale header there.
 - A measurement quoted in the docs says when and how it was taken, as the existing ones do.
