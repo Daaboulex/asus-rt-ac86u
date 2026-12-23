@@ -1,6 +1,6 @@
 diff --git a/package/kernel/mac80211/patches/brcm/882-wifi-brcmfmac-report-a-channel-survey-from-chanim_stats.patch b/package/kernel/mac80211/patches/brcm/882-wifi-brcmfmac-report-a-channel-survey-from-chanim_stats.patch
 new file mode 100644
-index 0000000..dd0a49b
+index 0000000..ca7789e
 --- /dev/null
 +++ b/package/kernel/mac80211/patches/brcm/882-wifi-brcmfmac-report-a-channel-survey-from-chanim_stats.patch
 @@ -0,0 +1,272 @@
@@ -31,7 +31,7 @@ index 0000000..dd0a49b
 +---
 +--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
 ++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+@@ -8212,6 +8212,90 @@
++@@ -8546,6 +8546,90 @@
 + }
 + 
 + static int
@@ -122,7 +122,7 @@ index 0000000..dd0a49b
 + brcmf_cfg80211_dump_survey(struct wiphy *wiphy, struct net_device *ndev,
 + 			   int idx, struct survey_info *info)
 + {
-+@@ -8476,6 +8560,8 @@
++@@ -8811,6 +8895,8 @@
 + #if !defined(CONFIG_ARCH_BCM2835)
 + 	if (brcmf_feat_is_enabled(ifp, BRCMF_FEAT_DUMP_OBSS))
 + 		ops->dump_survey = brcmf_cfg80211_dump_survey;
@@ -133,7 +133,7 @@ index 0000000..dd0a49b
 + 	err = wiphy_register(wiphy);
 +--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c
 ++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c
-+@@ -203,6 +203,48 @@
++@@ -202,6 +202,48 @@
 + 	ifp->fwil_fwerr = false;
 + }
 + 
@@ -182,7 +182,7 @@ index 0000000..dd0a49b
 + static void brcmf_feat_iovar_data_set(struct brcmf_if *ifp,
 + 				      enum brcmf_feat_id id, char *name,
 + 				      const void *data, size_t len)
-+@@ -331,6 +373,7 @@
++@@ -337,6 +379,7 @@
 + 	brcmf_feat_iovar_int_get(ifp, BRCMF_FEAT_TDLS, "tdls_enable");
 + 	brcmf_feat_iovar_int_get(ifp, BRCMF_FEAT_MFP, "mfp");
 + 	brcmf_feat_iovar_int_get(ifp, BRCMF_FEAT_DUMP_OBSS, "dump_obss");
@@ -210,7 +210,7 @@ index 0000000..dd0a49b
 + 	BRCMF_FEAT_DEF(PMKID_V3) \
 +--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h
 ++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h
-+@@ -1236,4 +1236,65 @@
++@@ -1266,4 +1266,65 @@
 + 	u8   data[];
 + } __packed;
 + 

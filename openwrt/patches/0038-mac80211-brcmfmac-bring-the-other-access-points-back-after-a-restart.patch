@@ -1,6 +1,6 @@
 diff --git a/package/kernel/mac80211/patches/brcm/892-wifi-brcmfmac-bring-the-other-access-points-back-after-a-restart.patch b/package/kernel/mac80211/patches/brcm/892-wifi-brcmfmac-bring-the-other-access-points-back-after-a-restart.patch
 new file mode 100644
-index 0000000..0b38376
+index 0000000..fda0efd
 --- /dev/null
 +++ b/package/kernel/mac80211/patches/brcm/892-wifi-brcmfmac-bring-the-other-access-points-back-after-a-restart.patch
 @@ -0,0 +1,58 @@
@@ -20,7 +20,7 @@ index 0000000..0b38376
 +---
 +--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
 ++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+@@ -5221,6 +5221,28 @@
++@@ -5318,6 +5318,28 @@
 + 		brcmf_dbg(INFO, "vht_features 0x%x -> 0x%x\n", val, want);
 + }
 + 
@@ -49,7 +49,7 @@ index 0000000..0b38376
 + static s32
 + brcmf_cfg80211_start_ap(struct wiphy *wiphy, struct net_device *ndev,
 + 			struct cfg80211_ap_settings *settings)
-+@@ -5424,6 +5446,12 @@
++@@ -5521,6 +5543,12 @@
 + 			goto exit;
 + 		}
 + 

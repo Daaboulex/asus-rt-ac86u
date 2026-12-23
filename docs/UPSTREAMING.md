@@ -52,6 +52,6 @@ Kernel patches are named by their number in `patches-6.18` or
 | 0026 | hostapd | The `hostap` list, then OpenWrt's hostapd package | |
 | 0028 | ucode | The ucode repository | |
 | 0029 | wifi-scripts | `openwrt/openwrt` | |
-| 0048, 0049 | uclient | OpenWrt's `uclient` repository | |
+| 0048 | uclient | OpenWrt's `uclient` repository | |
 | 0036 | Stays here | | A vendor GPL drop from a mirror; linux-firmware takes Broadcom firmware from Broadcom only. |
 | Image defaults (packages, LuCI over HTTPS) | Stay here | | Product choices, not device support. |

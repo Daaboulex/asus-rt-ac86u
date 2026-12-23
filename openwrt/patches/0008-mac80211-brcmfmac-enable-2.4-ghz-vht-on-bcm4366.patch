@@ -1,9 +1,9 @@
 diff --git a/package/kernel/mac80211/patches/brcm/880-wifi-brcmfmac-enable-2.4-GHz-VHT-on-BCM4366-before-AP-bring-up.patch b/package/kernel/mac80211/patches/brcm/880-wifi-brcmfmac-enable-2.4-GHz-VHT-on-BCM4366-before-AP-bring-up.patch
 new file mode 100644
-index 0000000..63bf86a
+index 0000000..b3f3e9c
 --- /dev/null
 +++ b/package/kernel/mac80211/patches/brcm/880-wifi-brcmfmac-enable-2.4-GHz-VHT-on-BCM4366-before-AP-bring-up.patch
-@@ -0,0 +1,91 @@
+@@ -0,0 +1,89 @@
 +From: Jeff Campbell <inca.jeff.campbell@gmail.com>
 +Subject: [PATCH wireless-next] wifi: brcmfmac: enable 2.4 GHz VHT on BCM4366 before AP bring-up
 +Date: Wed,  4 Nov 2026 17:04:26 +0000
@@ -45,12 +45,10 @@ index 0000000..63bf86a
 + .../broadcom/brcm80211/brcmfmac/cfg80211.c    | 32 +++++++++++++++++++
 + 1 file changed, 32 insertions(+)
 +
-+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+index 46714d871..e971057fb 100644
 +--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
 ++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+@@ -5155,6 +5155,36 @@
-+ 	return err;
++@@ -5252,6 +5252,36 @@
++ 			  err);
 + }
 + 
 ++#define BRCMF_VHT_FEATURES_2G_ENAB	BIT(0)
@@ -86,7 +84,7 @@ index 0000000..63bf86a
 + static s32
 + brcmf_cfg80211_start_ap(struct wiphy *wiphy, struct net_device *ndev,
 + 			struct cfg80211_ap_settings *settings)
-+@@ -5299,6 +5329,8 @@
++@@ -5396,6 +5426,8 @@
 + 				goto exit;
 + 			}
 + 		}

@@ -1,6 +1,6 @@
 diff --git a/package/kernel/mac80211/patches/brcm/893-wifi-brcmfmac-report-the-mcs-streams-and-width-of-station-rates.patch b/package/kernel/mac80211/patches/brcm/893-wifi-brcmfmac-report-the-mcs-streams-and-width-of-station-rates.patch
 new file mode 100644
-index 0000000..69a8db3
+index 0000000..72b4de4
 --- /dev/null
 +++ b/package/kernel/mac80211/patches/brcm/893-wifi-brcmfmac-report-the-mcs-streams-and-width-of-station-rates.patch
 @@ -0,0 +1,89 @@
@@ -20,7 +20,7 @@ index 0000000..69a8db3
 +---
 +--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
 ++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+@@ -3171,6 +3171,48 @@
++@@ -3225,6 +3225,48 @@
 + 	return 0;
 + }
 + 
@@ -69,7 +69,7 @@ index 0000000..69a8db3
 + static s32
 + brcmf_cfg80211_get_station(struct wiphy *wiphy, struct wireless_dev *wdev,
 + 			   const u8 *mac, struct station_info *sinfo)
-+@@ -3237,13 +3279,19 @@
++@@ -3291,13 +3333,19 @@
 + 		sinfo->rx_packets += le32_to_cpu(sta_info_le.rx_mcast_pkts);
 + 		if (sinfo->tx_packets) {
 + 			sinfo->filled |= BIT_ULL(NL80211_STA_INFO_TX_BITRATE);

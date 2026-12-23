@@ -1,9 +1,9 @@
 diff --git a/package/kernel/mac80211/patches/brcm/894-wifi-brcmfmac-bca-answer-the-association-firmware-holds-after-sae.patch b/package/kernel/mac80211/patches/brcm/894-wifi-brcmfmac-bca-answer-the-association-firmware-holds-after-sae.patch
 new file mode 100644
-index 0000000..7293304
+index 0000000..16c2806
 --- /dev/null
 +++ b/package/kernel/mac80211/patches/brcm/894-wifi-brcmfmac-bca-answer-the-association-firmware-holds-after-sae.patch
-@@ -0,0 +1,78 @@
+@@ -0,0 +1,82 @@
 +From: Daaboulex <39669593+Daaboulex@users.noreply.github.com>
 +Subject: [PATCH] wifi: brcmfmac: bca: answer the association firmware holds after SAE
 +
@@ -26,7 +26,7 @@ index 0000000..7293304
 +---
 +--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bca/core.c
 ++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bca/core.c
-+@@ -126,9 +126,45 @@
++@@ -128,6 +128,40 @@
 + 	return 0;
 + }
 + 
@@ -66,6 +66,10 @@ index 0000000..7293304
 ++
 + static void brcmf_bca_register_event_handlers(struct brcmf_pub *drvr)
 + {
++ 	/* the common code takes WLC_E_AUTH for a station that runs SAE in
++@@ -135,6 +169,8 @@
++ 	 */
++ 	brcmf_fweh_unregister(drvr, BRCMF_E_AUTH);
 + 	brcmf_fweh_register(drvr, BRCMF_E_AUTH, brcmf_bca_notify_auth);
 ++	brcmf_fweh_register(drvr, BRCMF_E_ASSOC, brcmf_bca_notify_assoc);
 ++	brcmf_fweh_register(drvr, BRCMF_E_REASSOC, brcmf_bca_notify_assoc);
@@ -74,7 +78,7 @@ index 0000000..7293304
 + const struct brcmf_fwvid_ops brcmf_bca_ops = {
 +--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil.h
 ++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil.h
-+@@ -81,6 +81,7 @@
++@@ -84,6 +84,7 @@
 + #define BRCMF_C_SET_VAR				263
 + #define BRCMF_C_SET_WSEC_PMK			268
 + #define BRCMF_C_SCB_AUTHENTICATE		325

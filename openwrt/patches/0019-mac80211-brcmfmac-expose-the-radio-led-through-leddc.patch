@@ -1,6 +1,6 @@
 diff --git a/package/kernel/mac80211/patches/brcm/883-wifi-brcmfmac-expose-the-radio-led-through-leddc.patch b/package/kernel/mac80211/patches/brcm/883-wifi-brcmfmac-expose-the-radio-led-through-leddc.patch
 new file mode 100644
-index 0000000..3b4c277
+index 0000000..ac61d4a
 --- /dev/null
 +++ b/package/kernel/mac80211/patches/brcm/883-wifi-brcmfmac-expose-the-radio-led-through-leddc.patch
 @@ -0,0 +1,171 @@
@@ -38,7 +38,7 @@ index 0000000..3b4c277
 + #include <net/cfg80211.h>
 + #include <net/netlink.h>
 + #include <uapi/linux/if_arp.h>
-+@@ -8475,6 +8477,71 @@
++@@ -8809,6 +8811,71 @@
 + #endif
 + }
 + 
@@ -110,7 +110,7 @@ index 0000000..3b4c277
 + struct brcmf_cfg80211_info *brcmf_cfg80211_attach(struct brcmf_pub *drvr,
 + 						  struct cfg80211_ops *ops,
 + 						  bool p2pdev_forced)
-+@@ -8641,6 +8708,8 @@
++@@ -8980,6 +9047,8 @@
 + #endif
 + 	}
 + 
@@ -119,7 +119,7 @@ index 0000000..3b4c277
 + 	return cfg;
 + 
 + detach:
-+@@ -8664,6 +8733,7 @@
++@@ -9003,6 +9072,7 @@
 + 	if (!cfg)
 + 		return;
 + 

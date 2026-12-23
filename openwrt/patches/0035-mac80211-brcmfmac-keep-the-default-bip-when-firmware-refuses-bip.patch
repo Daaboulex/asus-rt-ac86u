@@ -1,6 +1,6 @@
 diff --git a/package/kernel/mac80211/patches/brcm/891-wifi-brcmfmac-keep-the-default-BIP-when-firmware-refuses-bip.patch b/package/kernel/mac80211/patches/brcm/891-wifi-brcmfmac-keep-the-default-BIP-when-firmware-refuses-bip.patch
 new file mode 100644
-index 0000000..83a62d0
+index 0000000..fd282f4
 --- /dev/null
 +++ b/package/kernel/mac80211/patches/brcm/891-wifi-brcmfmac-keep-the-default-BIP-when-firmware-refuses-bip.patch
 @@ -0,0 +1,43 @@
@@ -30,7 +30,7 @@ index 0000000..83a62d0
 + #include <linux/ctype.h>
 + #include <linux/leds.h>
 + #include <net/cfg80211.h>
-+@@ -4781,6 +4782,16 @@
++@@ -4835,6 +4836,16 @@
 + 			err = brcmf_fil_bsscfg_data_set(ifp, "bip",
 + 							&data[offset],
 + 							WPA_IE_MIN_OUI_LEN);

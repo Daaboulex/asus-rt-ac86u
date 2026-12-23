@@ -1,6 +1,6 @@
 diff --git a/package/kernel/mac80211/patches/brcm/888-wifi-brcmfmac-size-the-station-info-buffer-for-version-8.patch b/package/kernel/mac80211/patches/brcm/888-wifi-brcmfmac-size-the-station-info-buffer-for-version-8.patch
 new file mode 100644
-index 0000000..8a04516
+index 0000000..38e0740
 --- /dev/null
 +++ b/package/kernel/mac80211/patches/brcm/888-wifi-brcmfmac-size-the-station-info-buffer-for-version-8.patch
 @@ -0,0 +1,71 @@
@@ -32,7 +32,7 @@ index 0000000..8a04516
 + #define BRCMF_PMKSA_VER_2		2
 + #define BRCMF_PMKSA_VER_3		3
 + #define BRCMF_PMKSA_NO_EXPIRY		0xffffffff
-+@@ -702,6 +706,42 @@
++@@ -732,6 +736,42 @@
 + 			__le32 rx_rspec;	/* Rate of last successful rx frame */
 + 			__le32 wnm_cap;		/* wnm capabilities */
 + 		} v7;

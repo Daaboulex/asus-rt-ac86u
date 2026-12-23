@@ -1,8 +1,8 @@
 diff --git a/target/linux/bcm4908/config-6.18 b/target/linux/bcm4908/config-6.18
-index afe0a6a..3ad0cec 100644
+index a4f6eeb..f895203 100644
 --- a/target/linux/bcm4908/config-6.18
 +++ b/target/linux/bcm4908/config-6.18
-@@ -44,6 +44,7 @@ CONFIG_AUDIT_ARCH_COMPAT_GENERIC=y
+@@ -41,6 +41,7 @@ CONFIG_AUDIT_ARCH_COMPAT_GENERIC=y
  CONFIG_B53=y
  CONFIG_BCM4908_ENET=y
  CONFIG_BCM7038_WDT=y

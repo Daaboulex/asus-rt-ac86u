@@ -1,6 +1,6 @@
 diff --git a/package/kernel/mac80211/patches/brcm/889-wifi-brcmfmac-put-the-RSNXE-of-an-access-point-into-its-beacons.patch b/package/kernel/mac80211/patches/brcm/889-wifi-brcmfmac-put-the-RSNXE-of-an-access-point-into-its-beacons.patch
 new file mode 100644
-index 0000000..df38c09
+index 0000000..536ec8a
 --- /dev/null
 +++ b/package/kernel/mac80211/patches/brcm/889-wifi-brcmfmac-put-the-RSNXE-of-an-access-point-into-its-beacons.patch
 @@ -0,0 +1,56 @@
@@ -24,7 +24,7 @@ index 0000000..df38c09
 +---
 +--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
 ++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+@@ -5156,6 +5156,26 @@
++@@ -5210,6 +5210,26 @@
 + 	return err;
 + }
 + 
@@ -51,7 +51,7 @@ index 0000000..df38c09
 + static s32
 + brcmf_parse_configure_security(struct brcmf_if *ifp,
 + 			       struct cfg80211_ap_settings *settings,
-+@@ -5195,6 +5215,8 @@
++@@ -5249,6 +5269,8 @@
 + 		brcmf_configure_opensecurity(ifp);
 + 	}
 + 

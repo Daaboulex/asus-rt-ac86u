@@ -1,6 +1,6 @@
 diff --git a/package/kernel/mac80211/patches/brcm/890-wifi-brcmfmac-create-interfaces-without-querying-interface_create.patch b/package/kernel/mac80211/patches/brcm/890-wifi-brcmfmac-create-interfaces-without-querying-interface_create.patch
 new file mode 100644
-index 0000000..d8cd343
+index 0000000..fb02e4f
 --- /dev/null
 +++ b/package/kernel/mac80211/patches/brcm/890-wifi-brcmfmac-create-interfaces-without-querying-interface_create.patch
 @@ -0,0 +1,156 @@
@@ -147,7 +147,7 @@ index 0000000..d8cd343
 + 
 + 	if (err) {
 + 		brcmf_info("Does not support interface_create (%d)\n",
-+@@ -6864,8 +6824,10 @@
++@@ -7179,8 +7139,10 @@
 + 
 + 	switch (ifevent->action) {
 + 	case BRCMF_E_IF_ADD:

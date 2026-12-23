@@ -47,10 +47,10 @@ index 0000000..23d0459
 +
 +boot_hook_add preinit_main brcmfmac_nvram_from_asus_data
 diff --git a/target/linux/bcm4908/config-6.18 b/target/linux/bcm4908/config-6.18
-index 4d469f6..016ed7a 100644
+index a7b252b..23900e5 100644
 --- a/target/linux/bcm4908/config-6.18
 +++ b/target/linux/bcm4908/config-6.18
-@@ -151,6 +151,7 @@ CONFIG_IRQ_FORCED_THREADING=y
+@@ -148,6 +148,7 @@ CONFIG_IRQ_FORCED_THREADING=y
  CONFIG_IRQ_MSI_IOMMU=y
  CONFIG_IRQ_MSI_LIB=y
  CONFIG_IRQ_WORK=y

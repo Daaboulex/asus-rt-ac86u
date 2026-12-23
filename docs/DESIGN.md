@@ -189,7 +189,7 @@ in the package build; the tests in `tests/hardware` run against a router.
 
 ## The pieces, where each lives, where it goes
 
-The table covers the pieces carried by patches 0001 to 0006 and
+The table covers the pieces carried by patches 0002 to 0006 and
 [`openwrt/cferam.nix`](../openwrt/cferam.nix). The whole series is the patch
 files in [`openwrt/patches`](../openwrt/patches), applied in file-name order.
 
@@ -202,7 +202,6 @@ files in [`openwrt/patches`](../openwrt/patches), applied in file-name order.
 | 5 | Board CFE RAM | `openwrt/bcm63xx-cfe` as `asus,rt-ac86u/cferam.000` | Extracted from the official ASUS 386_52334 image by a pinned, hashed fetch; the backup is the cross-check, not the source. |
 | 6 | Device entry | OpenWrt `image/Makefile`, `platform.sh`, `board.d/02_network` | `bcm4908img`, `bcm4908asus`, ASUS product ID and firmware numbers, LAN/WAN ports. |
 | 7 | Radio calibration | OpenWrt `base-files/lib/preinit/81_brcmfmac_nvram` | After the overlay mounts and before modules load, the hook mounts `data` read-only and writes the `devpath` and numbered keys, and `dhdhdr=0` for each radio, as the board NVRAM, once; brcmfmac's multi-radio format picks each radio by PCIe domain. A firmware hotplug hook cannot work here: brcmfmac requests the board NVRAM without the user-mode fallback, so procd never sees the request. |
-| 8 | Flash partition fix | Linux or OpenWrt pending, see openwrt/openwrt#26197 | The cfe-bootfs parser error on the inactive slot is fatal since 6.12. Fixed at its cause, for every bcm4908 board. |
 
 Where the rest of the series would go upstream, and what a submission still
 needs, is in [`UPSTREAMING.md`](./UPSTREAMING.md).

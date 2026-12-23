@@ -1,5 +1,5 @@
 diff --git a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc
-index 755b182..3cc6d00 100644
+index f891d90..cf7a882 100644
 --- a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc
 +++ b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc
 @@ -54,10 +54,13 @@ function sae_password_available(config) {
@@ -26,7 +26,7 @@ index 755b182..3cc6d00 100644
  		if (reason)
  			return reason;
  	}
-@@ -731,7 +734,7 @@ export function generate(interface, data, config, vlans, stas, phy_features) {
+@@ -913,7 +916,7 @@ export function generate(interface, data, config, vlans, stas, phy_features) {
  	iface.parse_encryption(config, data.config, phy_features, rsno2);
  
  	const refusal = mld ?
@@ -35,7 +35,7 @@ index 755b182..3cc6d00 100644
  	if (refusal)
  		return refusal;
  
-@@ -772,7 +775,7 @@ export function generate(interface, data, config, vlans, stas, phy_features) {
+@@ -956,7 +959,7 @@ export function generate(interface, data, config, vlans, stas, phy_features) {
  
  	iface_interworking(config);
  
@@ -45,12 +45,12 @@ index 755b182..3cc6d00 100644
  		'wpa_key_mgmt',
  	]);
 diff --git a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc
-index 5d53e95..8cc4577 100644
+index 3c9e6cb..496e295 100644
 --- a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc
 +++ b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc
-@@ -503,6 +503,7 @@ function device_capabilities(config) {
- 	phy_features.ftm_responder = device_extended_features(phy.extended_features, NL80211_EXT_FEATURE_ENABLE_FTM_RESPONDER);
- 	phy_features.radar_background = device_extended_features(phy.extended_features, NL80211_EXT_FEATURE_RADAR_BACKGROUND);
+@@ -499,6 +499,7 @@ function device_capabilities(config) {
+ 	phy_features.ftm_responder = wiphy_ext_feature(phy, NL80211_EXT_FEATURE_ENABLE_FTM_RESPONDER);
+ 	phy_features.radar_background = wiphy_ext_feature(phy, NL80211_EXT_FEATURE_RADAR_BACKGROUND);
  	phy_features.cipher_gcmp256 = iface.phy_cipher_gcmp256(phy);
 +	phy_features.ap_akm_suites = iface.phy_ap_akm_suites(phy);
  }

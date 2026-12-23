@@ -20,7 +20,7 @@ config cert defaults
 	option days		397
 	option key_type		ec
 	option bits		2048
-	option ec_curve		P-256
+	option ec_curve		P-384
 	option country		ZZ
 	option state		Somewhere
 	option location		Unknown

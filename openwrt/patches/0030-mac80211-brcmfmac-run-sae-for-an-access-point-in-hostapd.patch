@@ -1,9 +1,9 @@
 diff --git a/package/kernel/mac80211/patches/brcm/886-wifi-brcmfmac-bca-run-SAE-for-an-access-point-in-hostapd.patch b/package/kernel/mac80211/patches/brcm/886-wifi-brcmfmac-bca-run-SAE-for-an-access-point-in-hostapd.patch
 new file mode 100644
-index 0000000..cbd7cc9
+index 0000000..c22045d
 --- /dev/null
 +++ b/package/kernel/mac80211/patches/brcm/886-wifi-brcmfmac-bca-run-SAE-for-an-access-point-in-hostapd.patch
-@@ -0,0 +1,174 @@
+@@ -0,0 +1,221 @@
 +From: Daaboulex <39669593+Daaboulex@users.noreply.github.com>
 +Subject: [PATCH] wifi: brcmfmac: bca: run SAE for an access point in hostapd
 +
@@ -19,6 +19,10 @@ index 0000000..cbd7cc9
 +cfg80211_rx_mgmt(), send Authentication frames from hostapd down
 +through WLC_SCB_AUTHENTICATE, and declare the SAE AKM for access
 +points. Association and the 4-way handshake stay as for WPA2-PSK.
++
++The common code registers WLC_E_AUTH for a station that runs SAE in
++the host, and an event has one handler. Take the event over and hand
++the ones of every other interface type on to the common handler.
 +
 +---
 +--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bca/core.c
@@ -54,7 +58,7 @@ index 0000000..cbd7cc9
 + }
 + 
 + static int brcmf_bca_alloc_fweh_info(struct brcmf_pub *drvr)
-+@@ -32,7 +41,99 @@
++@@ -32,7 +41,105 @@
 + 	return 0;
 + }
 + 
@@ -107,8 +111,10 @@ index 0000000..cbd7cc9
 ++	int freq;
 ++	s32 err;
 ++
-++	if (!ifp->vif || ifp->vif->wdev.iftype != NL80211_IFTYPE_AP)
+++	if (!ifp->vif)
 ++		return 0;
+++	if (ifp->vif->wdev.iftype != NL80211_IFTYPE_AP)
+++		return brcmf_notify_connect_status(ifp, e, data);
 ++	if (e->datalen < BRCMF_BCA_AUTH_FIXED_LEN ||
 ++	    get_unaligned_le16(data) != WLAN_AUTH_SAE)
 ++		return 0;
@@ -145,6 +151,10 @@ index 0000000..cbd7cc9
 ++
 ++static void brcmf_bca_register_event_handlers(struct brcmf_pub *drvr)
 ++{
+++	/* the common code takes WLC_E_AUTH for a station that runs SAE in
+++	 * the host, and an event has one handler
+++	 */
+++	brcmf_fweh_unregister(drvr, BRCMF_E_AUTH);
 ++	brcmf_fweh_register(drvr, BRCMF_E_AUTH, brcmf_bca_notify_auth);
 ++}
 ++
@@ -156,7 +166,7 @@ index 0000000..cbd7cc9
 + };
 +--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil.h
 ++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil.h
-+@@ -80,6 +80,7 @@
++@@ -83,6 +83,7 @@
 + #define BRCMF_C_GET_VAR				262
 + #define BRCMF_C_SET_VAR				263
 + #define BRCMF_C_SET_WSEC_PMK			268
@@ -166,7 +176,24 @@ index 0000000..cbd7cc9
 + s32 brcmf_fil_cmd_data_get(struct brcmf_if *ifp, u32 cmd, void *data, u32 len);
 +--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
 ++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+@@ -7820,8 +7820,9 @@
++@@ -6986,7 +6986,7 @@
++ 	return 0;
++ }
++ 
++-static s32
+++s32
++ brcmf_notify_connect_status(struct brcmf_if *ifp,
++ 			    const struct brcmf_event_msg *e, void *data)
++ {
++@@ -7055,6 +7055,7 @@
++ 
++ 	return err;
++ }
+++BRCMF_EXPORT_SYMBOL_GPL(brcmf_notify_connect_status);
++ 
++ static s32
++ brcmf_notify_roaming_status(struct brcmf_if *ifp,
++@@ -8154,8 +8155,9 @@
 + 			wiphy_ext_feature_set(wiphy,
 + 					      NL80211_EXT_FEATURE_SAE_OFFLOAD_AP);
 + 	}
@@ -178,3 +205,23 @@ index 0000000..cbd7cc9
 + 		wiphy->iftype_akm_suites = brcmf_iftype_akm_suites_sae;
 + 		wiphy->num_iftype_akm_suites = ARRAY_SIZE(brcmf_iftype_akm_suites_sae);
 + 	} else {
++--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.h
+++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.h
++@@ -508,5 +508,7 @@
++ int brcmf_set_wsec(struct brcmf_if *ifp, const u8 *key, u16 key_len, u16 flags);
++ int brcmf_cfg80211_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev,
++ 			   struct cfg80211_mgmt_tx_params *params, u64 *cookie);
+++s32 brcmf_notify_connect_status(struct brcmf_if *ifp,
+++				const struct brcmf_event_msg *e, void *data);
++ 
++ #endif /* BRCMFMAC_CFG80211_H */
++--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fweh.c
+++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fweh.c
++@@ -429,6 +429,7 @@
++ 	brcmf_fweh_map_event_code(drvr->fweh, code, &evt_handler_idx);
++ 	drvr->fweh->evt_handler[evt_handler_idx] = NULL;
++ }
+++BRCMF_EXPORT_SYMBOL_GPL(brcmf_fweh_unregister);
++ 
++ /**
++  * brcmf_fweh_activate_events() - enables firmware events registered.

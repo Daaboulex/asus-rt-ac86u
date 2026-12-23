@@ -69,7 +69,7 @@ also sold as the RT-AC2900, and `asus-rescue`, the Linux tool that flashes it.
 - A router downloads releases from GitHub. uclient looked for the end of
   each header line inside a 4096 byte read buffer, and GitHub's download
   redirect carries a 4203 byte line, so every release download timed out.
-  uclient now reads header lines up to 100 KiB.
+  uclient now reads header lines up to 16 KiB, with OpenWrt's own fix.
 - uclient follows a redirect to a relative address on 64-bit targets. It
   passed its lengths to `calloc_a()` as `int`, which leaves stale upper bits
   there, so the allocation asked for about 508 GiB and the redirect ended

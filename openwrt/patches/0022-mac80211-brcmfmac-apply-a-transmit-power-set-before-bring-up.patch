@@ -1,6 +1,6 @@
 diff --git a/package/kernel/mac80211/patches/brcm/884-wifi-brcmfmac-apply-a-transmit-power-set-before-bring-up.patch b/package/kernel/mac80211/patches/brcm/884-wifi-brcmfmac-apply-a-transmit-power-set-before-bring-up.patch
 new file mode 100644
-index 0000000..3c7e732
+index 0000000..5285f02
 --- /dev/null
 +++ b/package/kernel/mac80211/patches/brcm/884-wifi-brcmfmac-apply-a-transmit-power-set-before-bring-up.patch
 @@ -0,0 +1,117 @@
@@ -41,7 +41,7 @@ index 0000000..3c7e732
 + 	u8 *extra_buf;
 +--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
 ++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+@@ -2682,6 +2682,25 @@
++@@ -2733,6 +2733,25 @@
 + 	return err;
 + }
 + 
@@ -67,7 +67,7 @@ index 0000000..3c7e732
 + static s32
 + brcmf_cfg80211_set_tx_power(struct wiphy *wiphy, struct wireless_dev *wdev,
 + 			    int radio_idx, enum nl80211_tx_power_setting type,
-+@@ -2692,12 +2711,9 @@
++@@ -2743,12 +2762,9 @@
 + 	struct brcmf_if *ifp = netdev_priv(ndev);
 + 	struct brcmf_pub *drvr = cfg->pub;
 + 	s32 err;
@@ -80,7 +80,7 @@ index 0000000..3c7e732
 + 
 + 	switch (type) {
 + 	case NL80211_TX_POWER_AUTOMATIC:
-+@@ -2719,15 +2735,13 @@
++@@ -2770,15 +2786,13 @@
 + 		err = -EINVAL;
 + 		goto done;
 + 	}
@@ -103,7 +103,7 @@ index 0000000..3c7e732
 + 
 + done:
 + 	brcmf_dbg(TRACE, "Exit %d (qdbm)\n", qdbm & ~WL_TXPWR_OVERRIDE);
-+@@ -7903,9 +7917,16 @@
++@@ -8237,9 +8251,16 @@
 + 
 + static s32 __brcmf_cfg80211_up(struct brcmf_if *ifp)
 + {

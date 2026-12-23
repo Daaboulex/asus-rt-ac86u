@@ -1,8 +1,8 @@
 diff --git a/target/linux/bcm4908/config-6.18 b/target/linux/bcm4908/config-6.18
-index 016ed7a..2d29512 100644
+index 23900e5..82cede1 100644
 --- a/target/linux/bcm4908/config-6.18
 +++ b/target/linux/bcm4908/config-6.18
-@@ -139,6 +139,8 @@ CONFIG_HAS_DMA=y
+@@ -136,6 +136,8 @@ CONFIG_HAS_DMA=y
  CONFIG_HAS_IOMEM=y
  CONFIG_HAS_IOPORT=y
  CONFIG_HAS_IOPORT_MAP=y
