@@ -56,6 +56,10 @@ running_tag() {
   echo "build-$(echo "$RUNNING" | cut -c1-12)"
 }
 
+missing_from() {
+  awk -v have="$1" 'BEGIN { while ((getline line < have) > 0) seen[line] } !($0 in seen)' "$2"
+}
+
 bad() {
   grep -qx "$1" "$STATE/bad" 2>/dev/null
 }
@@ -236,7 +240,7 @@ run() {
 
 healthy() {
   snapshot >"$WORK/after"
-  FAILED=$(grep -vxF -f "$WORK/after" "$STATE/before" | tr '\n' ';')
+  FAILED=$(missing_from "$WORK/after" "$STATE/before" | tr '\n' ';')
   [ -z "$FAILED" ]
 }
 

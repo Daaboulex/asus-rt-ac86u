@@ -79,3 +79,7 @@ also sold as the RT-AC2900, and `asus-rescue`, the Linux tool that flashes it.
   that release, so it would have kept the published image as its way back,
   an image the router never ran. Such a build now has no published release,
   so it updates only once it holds an image of its own to go back to.
+- An update that leaves nothing working at all is flashed back. `port-update`
+  compared what worked before and after with BusyBox `grep -f`, which takes
+  an empty list for a match of every line, so an update after which nothing
+  was up read as one that lost nothing.
