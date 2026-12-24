@@ -9,4 +9,5 @@ EOF
 }
 grep -qx /etc/port-update/ /etc/sysupgrade.conf || echo /etc/port-update/ >>/etc/sysupgrade.conf
 grep -q 'port-update run' /etc/crontabs/root 2>/dev/null || echo '*/15 * * * * /usr/sbin/port-update run' >>/etc/crontabs/root
+grep -q 'port-update watch' /etc/crontabs/root 2>/dev/null || echo '*/15 * * * * /usr/sbin/port-update watch' >>/etc/crontabs/root
 /etc/init.d/port-update enable

@@ -14,6 +14,7 @@ config_get IDLE_WINDOW main idle_window 120
 config_get SETTLE main settle 300
 config_get CHECKS main checks /etc/port-update/checks
 config_get CHECK_TIMEOUT main check_timeout 60
+config_get CHANNELS main channels /etc/port-update/channels
 config_get STAMP main stamp /etc/port_release
 
 STATE=/etc/port-update
@@ -191,6 +192,41 @@ checks() {
   done
 }
 
+report() {
+  log "$1"
+  for channel in "$CHANNELS"/*; do
+    [ -f "$channel" ] && [ -x "$channel" ] || continue
+    timeout "$CHECK_TIMEOUT" "$channel" "$1" >/dev/null 2>&1 8>&- ||
+      log "the channel ${channel##*/} did not take the report"
+  done
+}
+
+watch() {
+  [ -f "$STATE/pending" ] && exit 0
+  [ "$(uptime_seconds)" -ge "$SETTLE" ] || exit 0
+  exec 8>/var/lock/port-update-watch.lock
+  flock -n 8 || {
+    echo "another watch is running"
+    exit 0
+  }
+  mkdir -p "$WORK"
+  known=$CHECKS.failing
+  checks 8>&- | sed -n 's/^failing //p' >"$WORK/failing"
+  [ -f "$known" ] || [ -s "$WORK/failing" ] || exit 0
+  [ -f "$known" ] || : >"$known"
+  missing_from "$known" "$WORK/failing" >"$WORK/started"
+  missing_from "$WORK/failing" "$known" >"$WORK/stopped"
+  while read -r name; do
+    report "the check $name started failing"
+  done <"$WORK/started"
+  while read -r name; do
+    report "the check $name no longer fails"
+  done <"$WORK/stopped"
+  if [ -s "$WORK/started" ] || [ -s "$WORK/stopped" ]; then
+    cp "$WORK/failing" "$known"
+  fi
+}
+
 snapshot() {
   checks | grep '^check '
   ubus call network.interface dump | jsonfilter -e '@.interface[@.up=true].interface' | sed 's/^/interface /'
@@ -294,10 +330,11 @@ case "$1" in
 run) run ;;
 boot) boot ;;
 check) check ;;
+watch) watch ;;
 verify) verify "$2" "$3" ;;
 trust) trust "$2" ;;
 *)
-  echo "usage: $0 run|boot|check|verify <dir> <image>|trust <public key>" >&2
+  echo "usage: $0 run|boot|check|watch|verify <dir> <image>|trust <public key>" >&2
   exit 2
   ;;
 esac

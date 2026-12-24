@@ -15,6 +15,9 @@ also sold as the RT-AC2900, and `asus-rescue`, the Linux tool that flashes it.
 - `asus-rescue flash` uploads an image through rescue mode. It refuses an
   image whose SHA256 differs from the one stated, before it sends a packet,
   and reports success only when the router does. `--dry-run` shows the plan.
+- `port-update watch` runs the owner's checks every 15 minutes, also with
+  updates off. A check that starts or stops failing is logged once and handed
+  to every script in `/etc/port-update/channels/`.
 - A patch series that adds the RT-AC86U to OpenWrt main, and `openwrt-build`,
   which builds the image from the OpenWrt, `packages` and `luci` commits
   pinned in `flake.lock`.

@@ -124,6 +124,12 @@ now, and `chmod -x` switches one off. The folder survives every update. It also
 names the release the router runs, the one it waits for and the day that one
 falls due.
 
+The router also runs your checks every 15 minutes, whether updates are on or
+off. A check that starts failing, or no longer fails, is logged once and handed
+to every executable file in `/etc/port-update/channels/` as its first argument.
+A channel is a script of your own that sends the line wherever you read it: a
+mail, a push service, a webhook. With no channel the line is in `logread` only.
+
 A router takes a release signed with any key in `/etc/port-update/keys`. The
 image brings the one from `openwrt/release-key.pub`; `port-update trust
 <public key>` adds another and deleting its file there drops it. A router

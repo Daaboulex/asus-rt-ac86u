@@ -302,6 +302,39 @@ def test_the_owners_checks_join_the_watch_and_report_what_fails(router, remote):
     assert "switched-off" not in failing, "a check that is not executable still runs"
 
 
+def test_a_check_that_starts_or_stops_failing_reaches_the_owner_once(router, remote):
+    name = f"hardware-test-{os.getpid()}"
+    router.run(
+        f"mkdir -p {REMOTE}/checks {REMOTE}/channels && touch {REMOTE}/reported && "
+        f"printf '#!/bin/sh\\n[ ! -e {REMOTE}/broken ]\\n' > {REMOTE}/checks/{name} && "
+        f"printf '#!/bin/sh\\necho \"$1\" >> {REMOTE}/reported\\n' > {REMOTE}/channels/file && "
+        f"chmod +x {REMOTE}/checks/{name} {REMOTE}/channels/file"
+    )
+    configure(
+        router,
+        {"checks": f"{REMOTE}/checks", "channels": f"{REMOTE}/channels", "settle": "0"},
+    )
+    started = f"the check {name} started failing"
+    stopped = f"the check {name} no longer fails"
+
+    def watch_twice() -> list[str]:
+        for _ in range(2):
+            deadline = time.monotonic() + 120
+            while "another watch is running" in router.run(f"{UPDATER} watch", timeout=60):
+                assert time.monotonic() < deadline, "the watch never got its turn"
+                time.sleep(5)
+        return router.run(f"cat {REMOTE}/reported").splitlines()
+
+    assert watch_twice() == [], "a passing check reached the owner"
+    router.run(f"touch {REMOTE}/broken")
+    assert watch_twice() == [started], "a check that starts failing is not reported once"
+    router.run(f"rm {REMOTE}/broken")
+    assert watch_twice() == [started, stopped], "a check that no longer fails is not reported once"
+    logged = router.run("logread -e port-update").splitlines()
+    for line in (started, stopped):
+        assert sum(line in entry for entry in logged) == 1, f"not logged once: {line!r}"
+
+
 def settled(router) -> None:
     deadline = time.monotonic() + 600
     while router.ssh(f"[ ! -f {STATE}/pending ]").returncode != 0:
