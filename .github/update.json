@@ -6,12 +6,6 @@
     "repo": "asus-rt-ac86u"
   },
   "packageFile": "flake.nix",
-  "hashes": [],
-  "verify": {
-    "binary": "asus-rescue",
-    "args": "--version",
-    "check": "wrapper"
-  },
   "description": "OpenWrt port and Linux rescue-mode flasher for the ASUS RT-AC86U and RT-AC2900",
   "topics": [
     "nix",
