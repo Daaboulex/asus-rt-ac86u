@@ -21,6 +21,7 @@ version = { attr = "asus_rescue.__version__" }
 where = ["src"]
 
 [tool.pytest.ini_options]
+cache_dir = ".devshell/pytest"
 pythonpath = ["src"]
 testpaths = ["tests"]
 
