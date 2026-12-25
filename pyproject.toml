@@ -28,6 +28,7 @@ testpaths = ["tests"]
 source_paths = ["src/"]
 
 [tool.ruff]
+cache-dir = ".devshell/ruff"
 target-version = "py312"
 line-length = 100
 
