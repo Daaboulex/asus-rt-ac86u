@@ -262,6 +262,12 @@ the line says so.
   `target DNAT`, `family any`) and a `rule` rejecting port 853, with the
   proxy's `force_dns` off, intercept the same queries with nothing decided
   at start.
+- `adblock`'s list reload is what limits memory on this model: on top of a
+  large feed set, one more large feed left 41 MB available at the reload's
+  low point, and a medium one about 120 MB.
+- The router has no clock battery, so its clock is wrong until it is set
+  after boot. A WireGuard peer ignores a handshake older than the last one it
+  accepted, so a tunnel comes up only after that.
 - Rescue mode answers at 192.168.1.1 on a LAN port only, directly, through a
   switch, or over Wi-Fi bridged to it. It serves no web page.
   `asus-rescue probe` found it this way on the unit.
